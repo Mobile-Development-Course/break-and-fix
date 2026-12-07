@@ -14,9 +14,11 @@ public class WelcomeBackGift : MonoBehaviour
 
     void Start() => started = true;
 
-    void OnApplicationFocus(bool hasFocus)
+    // FIX 3: focus is lost for the notification shade, a permission dialog or the keyboard,
+    // while the game is still on screen. Only a pause means the player really left the game.
+    void OnApplicationPause(bool paused)
     {
-        if (!started || !hasFocus)
+        if (!started || paused)
             return;
 
         game.AddCoins(giftCoins);

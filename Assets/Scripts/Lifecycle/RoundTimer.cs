@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,7 +7,7 @@ public class RoundTimer : MonoBehaviour
     [SerializeField] Text timerText;
     [SerializeField] float roundSeconds = 30f;
 
-    DateTime roundStart;
+    float elapsed;   // FIX 2: game time, which stops while the game is in the background
 
     public bool Running { get; private set; }
 
@@ -16,7 +15,7 @@ public class RoundTimer : MonoBehaviour
 
     public void StartRound()
     {
-        roundStart = DateTime.Now;
+        elapsed = 0f;
         Running = true;
     }
 
@@ -25,7 +24,10 @@ public class RoundTimer : MonoBehaviour
         if (!Running)
             return;
 
-        float left = roundSeconds - (float)(DateTime.Now - roundStart).TotalSeconds;
+        // DateTime.Now is the wall clock: it kept running during the phone call.
+        // Time.deltaTime only counts frames the game actually played.
+        elapsed += Time.deltaTime;
+        float left = roundSeconds - elapsed;
         if (left <= 0f)
         {
             Running = false;

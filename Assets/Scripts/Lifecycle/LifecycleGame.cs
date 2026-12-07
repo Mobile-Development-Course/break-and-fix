@@ -44,11 +44,27 @@ public class LifecycleGame : MonoBehaviour
         UpdateText();
     }
 
-    // Save the coins when the game closes.
-    void OnApplicationQuit()
+    // FIX 1: on a phone the game is usually killed, not closed, and OnApplicationQuit never comes.
+    // Save every time the game loses focus or goes to the background: it may never come back.
+    void OnApplicationFocus(bool hasFocus)
+    {
+        if (!hasFocus)
+            Save();
+    }
+
+    void OnApplicationPause(bool paused)
+    {
+        if (paused)
+            Save();
+    }
+
+    // Still useful in the Editor and on desktop, where quitting is real.
+    void OnApplicationQuit() => Save();
+
+    void Save()
     {
         PlayerPrefs.SetInt(CoinsKey, Coins);
-        PlayerPrefs.Save();
+        PlayerPrefs.Save();   // write to disk now, not "later"
     }
 
     void UpdateText() => coinText.text = $"Coins: {Coins}";
