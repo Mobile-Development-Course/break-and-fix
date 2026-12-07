@@ -27,3 +27,18 @@ On this branch the scripts and the scene builder are fixed. If you built the sce
 | 3 | Texture too big | Memory is high for a tiny game, and it starts slowly | `background.png` import settings: Max Size 4096, no compression, mipmaps on, Read/Write on | Max Size 2048, Android override ASTC 6x6, mipmaps off, Read/Write off | About 85 MB → about 2 MB |
 
 The one that would hurt most if it shipped: the texture. A slow frame makes a game feel bad, but running out of memory closes it, and old phones run out first.
+
+## 05_Consent
+
+The bugs are all in scripts, so the scene from `main` works as it is. Press **Fresh install (test)**, Stop and Play to try the fixed game as a new player.
+
+| # | Bug | What you saw | Where it was | The fix |
+| --- | --- | --- | --- | --- |
+| 1 | "Not asked" treated as yes | A personalised ad with the ad ID goes out while the popup is still on screen | `FakeAds.cs`: `Personalised => consent.Granted != false` is true when `Granted` is `null` | `consent.Granted == true`: only a real yes counts. Before an answer, ask for a non-personalised ad (or wait) |
+| 2 | Consent read once | Yes doesn't start analytics and OFF doesn't stop it until the game restarts | `FakeAnalytics.cs`, `Start`: copies `Granted` into `collecting` and never hears `Changed` | Subscribe to `consent.Changed` (and unsubscribe in `OnDestroy`); on a no, also drop the queued events |
+| 3 | Saved under the wrong key | The popup asks again every launch; the Settings choice is lost | `ConsentStore.cs`, `Set`: writes `"consent-data"`, but `Awake` reads `"consent_data"` | Use the `Key` constant in both places |
+| 4 | Cloud copy not deleted | After Delete my data and a restart, the old level comes back from the cloud | `PrivacySettings.cs`, `DeleteMyData`: clears the phone and analytics, never `cloud.DeleteAll()` | Delete every copy: deny consent, request analytics deletion, delete cloud data and the account, then clear the phone |
+
+Bonus answer: yes, the order matters. Deny consent first, then ask for deletion. If analytics is still on when the delete request goes out, an event recorded a moment later is uploaded after the delete and the server has data again. Unity Analytics works the same way: `EndUserConsent.SetConsentState` with `AnalyticsIntent = Denied`, then `AnalyticsService.Instance.RequestDataDeletion()`.
+
+The one that would hurt most if it shipped: bug 1. Sending the ad ID of someone who never said yes is exactly what regulators fine, and a child's ad ID most of all.

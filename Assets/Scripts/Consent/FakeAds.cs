@@ -9,7 +9,8 @@ public class FakeAds : MonoBehaviour
 
     [SerializeField] ConsentStore consent;
 
-    bool Personalised => consent.Granted != false;
+    // Fixed: only a real "yes" counts. Not asked yet (null) means no.
+    bool Personalised => consent.Granted == true;
 
     // A banner loads as soon as the game opens.
     void Start() => LoadAd("banner");

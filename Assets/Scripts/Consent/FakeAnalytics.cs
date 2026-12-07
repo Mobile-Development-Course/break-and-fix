@@ -16,7 +16,18 @@ public class FakeAnalytics : MonoBehaviour
     void Start()
     {
         collecting = consent.Granted == true;
+        // Fixed: listen for every change, not just the answer at launch.
+        consent.Changed += OnConsentChanged;
         Track("game_started");
+    }
+
+    void OnDestroy() => consent.Changed -= OnConsentChanged;
+
+    void OnConsentChanged(bool granted)
+    {
+        collecting = granted;
+        if (!granted)
+            queue.Clear();   // events recorded before the "no" must not go out after it
     }
 
     public void Track(string eventName)

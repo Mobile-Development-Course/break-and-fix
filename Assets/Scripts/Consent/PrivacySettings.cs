@@ -27,8 +27,11 @@ public class PrivacySettings : MonoBehaviour
     // "Delete my data"
     public void DeleteMyData()
     {
-        analytics.RequestDeletion();
+        // Fixed: stop collecting first, so nothing new goes out after the delete request.
         consent.Set(false);
+        analytics.RequestDeletion();
+        // Fixed: the cloud copy is the player's data too. Without this, it loads again on the next launch.
+        cloud.DeleteAll();
         game.ClearLocalProgress();
         NetworkLog.Send("ACCOUNT", "delete this player's account", false);
         NetworkLog.Info("Data deleted. Stop and press Play to open the game again.");

@@ -26,7 +26,7 @@ public class ConsentStore : MonoBehaviour
     public void Set(bool granted)
     {
         Granted = granted;
-        PlayerPrefs.SetInt("consent-data", granted ? 1 : 0);
+        PlayerPrefs.SetInt(Key, granted ? 1 : 0);   // Fixed: the same key Awake reads
         PlayerPrefs.Save();
 
         ApplyToUnity();
