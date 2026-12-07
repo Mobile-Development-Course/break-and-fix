@@ -12,6 +12,7 @@ One Unity project full of small broken games. Each scene is one exercise with pl
 | --- | --- |
 | `01_ShipToPhone` | Six bugs that only show up on real phones |
 | `02_Performance` | Three performance problems: a stutter, too many draw calls, a texture that eats memory |
+| `05_Consent` | Four privacy bugs: data leaves the phone when the player said no, or before they answered |
 
 ## 01_ShipToPhone
 
@@ -106,5 +107,52 @@ The game is tiny, but it takes a lot of memory and starts slowly on an old phone
 | 3 | | | | |
 
 Don't change Project Settings for this exercise: the problems are all in the scene, its scripts and its art.
+
+## 05_Consent
+
+A tiny game with a privacy popup: tap **Play a level** to finish a level. The game has analytics, ads and cloud saves, all fake: nothing really leaves your computer. Instead, everything the game would send is written to the **What leaves the phone** panel at the bottom. Red lines carry personal data (an ad ID or a player ID).
+
+1. **Tools → Break and Fix → Create 05_Consent scene.** Do this once. After that, open `Assets/Generated/05_Consent.unity`.
+2. Press **Play**. Answer the popup, play a few levels, use the Settings buttons, then Stop and press Play again: that is the player closing and opening the game.
+3. **Fresh install (test)** wipes everything, like uninstalling. Press it, Stop, and Play again to be a brand new player.
+
+Red **CLOUD** lines are fine: the game needs them to keep your progress, and that doesn't need a "yes". Red **ADS** and **ANALYTICS** lines need a "yes".
+
+There are four bugs. Each card says what a player would notice and how to see it yourself. Your job is to find the cause.
+
+### 1. The ad network knows me before I answered
+
+A brand new player sees the popup. Behind it, the game has already sent their advertising ID.
+
+**See it:** Fresh install, Stop, Play. Don't touch the popup. Read the log.
+
+### 2. "Yes" does nothing, "OFF" does nothing
+
+Say yes in the popup: no game events go out until you restart. Turn **Share my data** OFF in Settings: events keep going out until you restart.
+
+**See it:** Fresh install, Play, tap Yes, play three levels and watch for ANALYTICS lines. Then turn it OFF and play three more.
+
+### 3. The game keeps asking
+
+I answered the popup, but it asks again every time I open the game. My Settings choice is gone too.
+
+**See it:** answer the popup, Stop, Play.
+
+### 4. My deleted data came back
+
+I tapped **Delete my data**. The game went back to level 1, but after I opened it again my old level was back.
+
+**See it:** play to level 5, tap Delete my data, Stop, Play, wait two seconds.
+
+### Write it down
+
+| Card | Script and line | Why it's a privacy problem | The fix |
+| --- | --- | --- | --- |
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
+| 4 | | | |
+
+Bonus: in **Delete my data**, does the order of the lines matter? What could still go out between the first line and the second?
 
 **After each exercise:** the fixed games and the answers are on the `solution` branch (`git checkout solution`, then read `SOLUTION.md`). Try it yourself first.
