@@ -12,6 +12,7 @@ One Unity project full of small broken games. Each scene is one exercise with pl
 | --- | --- |
 | `01_ShipToPhone` | Six bugs that only show up on real phones |
 | `02_Performance` | Three performance problems: a stutter, too many draw calls, a texture that eats memory |
+| `03_Lifecycle` | Three bugs that only show up when the phone interrupts the game |
 
 ## 01_ShipToPhone
 
@@ -106,5 +107,43 @@ The game is tiny, but it takes a lot of memory and starts slowly on an old phone
 | 3 | | | | |
 
 Don't change Project Settings for this exercise: the problems are all in the scene, its scripts and its art.
+
+## 03_Lifecycle
+
+A tap game: tap the green button to earn coins before the 30-second round ends. Players who leave and come back get a "welcome back" gift. At the bottom, a log shows every lifecycle message the game receives, with the time. The log is written to a file at once, so after the game is killed you can open it again and read how the last run ended. The log has no bugs: it is your tool.
+
+1. **Tools → Break and Fix → Create 03_Lifecycle scene.** Do this once. After that, open `Assets/Generated/03_Lifecycle.unity`.
+2. Press **Play** and tap a few coins. Stop and Play again. Everything looks fine in the Editor.
+3. Now on a phone: File → Build Profiles → **Scene List**: add the open scene and tick only `03_Lifecycle`, then **Build And Run**. Player Settings are shared with `01_ShipToPhone`: if you didn't fix those, first run `git checkout origin/solution -- ProjectSettings`.
+
+There are three bugs. Each card says what a player would see and how to see it on the phone. Your job is to find the cause in the scripts, using the log.
+
+### 1. My coins are gone
+
+Earn 20 coins. Leave the game the way players do: Home, then swipe it away in the recent apps screen. Open it again: the coins are back to what they were before.
+
+**See it:** do exactly that on the phone, then read the end of the log from the last run. Which message never arrived?
+
+### 2. A phone call ate my round
+
+Start a round, then leave the game for 30 seconds (answer a call, check a message, or just press Home). Come back: the round is over, and you never got to play it.
+
+**See it:** start a round, press Home, count to 30, come back.
+
+### 3. Free coins, for nothing
+
+Pull down the notification shade, then push it back up. "Welcome back! +10 coins". Again. And again. You never left the game.
+
+**See it:** pull the shade down and up five times and watch the coins and the log. Compare it with pressing Home and coming back.
+
+### Write it down
+
+| Card | Script and line | Which lifecycle message is wrong (or missing) | The fix |
+| --- | --- | --- | --- |
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
+
+Fix all three, build again, and repeat each card on the phone. Don't change Project Settings: the bugs are all in `Assets/Scripts/Lifecycle`.
 
 **After each exercise:** the fixed games and the answers are on the `solution` branch (`git checkout solution`, then read `SOLUTION.md`). Try it yourself first.
