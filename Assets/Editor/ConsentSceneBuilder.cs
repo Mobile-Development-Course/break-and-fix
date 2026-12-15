@@ -183,7 +183,11 @@ public static class ConsentSceneBuilder
         UnityEventTools.AddPersistentListener(yesButton.onClick, consentPopup.Yes);
         UnityEventTools.AddPersistentListener(noButton.onClick, consentPopup.No);
 
-        EditorSceneManager.SaveScene(scene, ScenePath);
+        if (!EditorSceneManager.SaveScene(scene, ScenePath))
+        {
+            Debug.LogError("05_Consent could not be saved to " + ScenePath + ". Check that Assets/Generated exists, then try again.");
+            return;
+        }
         AssetDatabase.Refresh();
         Debug.Log("05_Consent is ready. Press Play, then read the symptom cards in the README.");
     }
