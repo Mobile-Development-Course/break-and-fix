@@ -71,34 +71,34 @@ public static class LifecycleSceneBuilder
         Stretch((RectTransform)game.transform, 40f, 120f);
 
         Text coinText = MakeText("Coin Counter", game.transform, font, 72, TextAnchor.MiddleCenter, Gold);
-        Place(coinText.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -40f), new Vector2(900f, 110f));
+        Place(coinText.rectTransform, new Vector2(0.27f, 1f), new Vector2(0f, -10f), new Vector2(800f, 100f));
         coinText.text = "Coins: 0";
 
         Text timerText = MakeText("Round Timer", game.transform, font, 52, TextAnchor.MiddleCenter, Color.white);
-        Place(timerText.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -170f), new Vector2(900f, 80f));
+        Place(timerText.rectTransform, new Vector2(0.27f, 1f), new Vector2(0f, -110f), new Vector2(800f, 70f));
         timerText.text = "Time left: 30 s";
 
         Text toast = MakeText("Welcome Back Toast", game.transform, font, 50, TextAnchor.MiddleCenter, Gold);
-        Place(toast.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -280f), new Vector2(900f, 80f));
+        Place(toast.rectTransform, new Vector2(0.27f, 1f), new Vector2(0f, -185f), new Vector2(800f, 70f));
         toast.text = "Welcome back!";
         toast.enabled = false;
 
         Button tapButton = MakeButton("Tap Button", game.transform, font, "TAP!", 90, Green);
-        Place((RectTransform)tapButton.transform, new Vector2(0.5f, 0.62f), Vector2.zero, new Vector2(520f, 520f));
+        Place((RectTransform)tapButton.transform, new Vector2(0.27f, 0.45f), Vector2.zero, new Vector2(340f, 340f));
 
         Button resetButton = MakeButton("Reset Button", game.transform, font, "Reset coins", 34, Grey);
-        Place((RectTransform)resetButton.transform, new Vector2(0.27f, 0.38f), Vector2.zero, new Vector2(380f, 140f));
+        Place((RectTransform)resetButton.transform, new Vector2(0.14f, 0.08f), Vector2.zero, new Vector2(300f, 110f));
 
         Button clearButton = MakeButton("Clear Log Button", game.transform, font, "Clear log", 34, Grey);
-        Place((RectTransform)clearButton.transform, new Vector2(0.73f, 0.38f), Vector2.zero, new Vector2(380f, 140f));
+        Place((RectTransform)clearButton.transform, new Vector2(0.40f, 0.08f), Vector2.zero, new Vector2(300f, 110f));
 
-        // The lifecycle log: a dark panel at the bottom.
+        // The lifecycle log: a dark panel on the right half (the project is landscape).
         var panel = new GameObject("Lifecycle Log", typeof(RectTransform), typeof(Image));
         panel.transform.SetParent(game.transform, false);
         panel.GetComponent<Image>().color = new Color32(0, 0, 0, 140);
         var panelRect = (RectTransform)panel.transform;
-        panelRect.anchorMin = new Vector2(0f, 0f);
-        panelRect.anchorMax = new Vector2(1f, 0.32f);
+        panelRect.anchorMin = new Vector2(0.56f, 0f);
+        panelRect.anchorMax = new Vector2(1f, 1f);
         panelRect.offsetMin = Vector2.zero;
         panelRect.offsetMax = Vector2.zero;
 
@@ -138,7 +138,7 @@ public static class LifecycleSceneBuilder
 
         var scaler = go.GetComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1080f, 1920f);
+        scaler.referenceResolution = new Vector2(1920f, 1080f);
         scaler.matchWidthOrHeight = 0.5f;
         return canvas;
     }
